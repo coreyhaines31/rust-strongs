@@ -10,4 +10,8 @@ readme = "README.md"
 keywords = ["strongs", "hebrew", "greek", "lexicon", "dictionary"]
 categories = ["command-line-utilities", "text-processing"]
 
+[[bin]]
+name = "strongs"
+path = "src/main.rs"
+
 [dependencies]
