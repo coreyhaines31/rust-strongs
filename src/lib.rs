@@ -5,13 +5,24 @@
 //! lemma starts with a prefix. It works with Strong's numbers and dictionary entries only: it
 //! contains no Bible verse text and makes no network calls.
 //!
-//! ```
-//! let id = strongs::Id::parse("g0026")?;
-//! assert_eq!(id.to_string(), "G26");
-//! assert_eq!(id.padded(), "G0026");
-//! # Ok::<(), strongs::InvalidNumber>(())
+//! ```no_run
+//! use strongs::{Dictionary, Id, Language, Lookup};
+//!
+//! let d = Dictionary::load("path/to/rust-strongs/data")?;
+//! let id = Id::parse("g0026")?;
+//! if let Lookup::Found(e) = d.lookup(id) {
+//!     println!("{} {} {}: {}", e.id, e.lemma, e.transliteration, e.definition);
+//! }
+//! for e in d.search("logos", Some(Language::Greek), 5) {
+//!     println!("{}", e.id.padded());
+//! }
+//! # Ok::<(), Box<dyn std::error::Error>>(())
 //! ```
 
+mod dictionary;
 mod id;
 
+pub use dictionary::{
+    DataError, Dictionary, Entry, LoadError, Lookup, GREEK_FILE, HEADER, HEBREW_FILE,
+};
 pub use id::{Id, InvalidNumber, Language, Problem};
